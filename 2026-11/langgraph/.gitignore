@@ -1,0 +1,4 @@
+# lecture5 런타임 파일
+tinycal/events.json
+.langchain_cache.db
+__pycache__/
