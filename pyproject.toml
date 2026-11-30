@@ -39,4 +39,6 @@ build-backend = "uv_build"
 [tool.uv.workspace]
 members = [
     "2026-08/04_machine-learning",
+    "2026-11/RAG",
+    "2026-11/langgraph",
 ]
