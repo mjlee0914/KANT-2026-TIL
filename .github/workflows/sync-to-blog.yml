@@ -145,9 +145,10 @@ jobs:
             blog-repo/til/2026-10/261017-todo/
 
       # A collection entry is published at /til/<month>/<note>/, while its
-      # copied screenshots are served at /til/<month>/image.png.  Let authors
-      # keep writing ![](image.png) next to the TIL source file; convert only
-      # existing sibling image references in the blog copy to the public URL.
+      # copied screenshots are served below /til/<month>/. Let authors keep
+      # writing source-relative links such as ![](image.png) or
+      # ![](png/image.png); prefix existing local images with ../ only in the
+      # blog copy so they resolve from the collection detail page.
       - name: Fix copied TIL image links
         run: |
           python3 - <<'PY'
@@ -166,10 +167,11 @@ jobs:
                   clean_target = target.split("?", 1)[0].split("#", 1)[0]
                   candidate = note.parent / clean_target
 
-                  # Only a bare, local sibling image is ambiguous on a
-                  # collection detail page. URLs and deliberate paths stay as-is.
+                  # URLs, root-relative paths, and Liquid expressions are
+                  # deliberate. Other existing local image paths need to move
+                  # up from /til/<month>/<note>/ to /til/<month>/.
                   if (
-                      "/" not in clean_target
+                      not clean_target.startswith(("/", "../", "http://", "https://", "//", "{{"))
                       and Path(clean_target).suffix.lower() in image_extensions
                       and candidate.is_file()
                   ):
